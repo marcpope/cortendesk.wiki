@@ -4,6 +4,11 @@ Console accounts sign in with a **username**, not an email address. Email is
 optional per user, but without one that person cannot receive an invitation, a
 password reset, or an emailed sign-in code.
 
+Usernames are not case-sensitive: "Admin" and "admin" sign in to the same
+account, in the console and in the RustDesk client. Two accounts cannot differ
+only in letter case. *Since 1.24.1; before that it depended on the database
+(SQLite was case-sensitive, MySQL and MariaDB were not).*
+
 <img src="images/users-list.jpg" alt="Users screen listing console accounts with their user group, assigned role, status and device count" width="100%">
 
 ## Account types
