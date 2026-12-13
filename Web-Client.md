@@ -225,6 +225,9 @@ device list then opens the session without a prompt.
   a password stored on the entry, or the user's own personal book. A shared
   book wins over a personal one. Another user's personal book is never used,
   admins included.
+- *Since 1.24.1.* An entry with no password of its own uses its book's
+  [default password](Address-Books#default-password-for-a-shared-book). An
+  entry's own password wins over a default.
 - The browser never gets the password. At the device's login challenge it
   sends the device's salt to the console and gets back the salted hash for that
   device only. It is kept in memory for the session, never saved.
