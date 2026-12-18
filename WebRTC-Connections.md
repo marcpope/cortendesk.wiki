@@ -188,6 +188,33 @@ coturn logs `Bad configuration format` for options it no longer knows. Check
 | Client log: `failed to resolve stun host … No available ipv6` | Harmless. The client also tries IPv6 and the machine has none |
 | Web client on mobile data always shows Relay | Expected without TURN: carrier NAT drops every direct check. With `?debug=1` the console lists each candidate pair with `req N/0`. Set **Web client ICE servers** to include a TURN server |
 | Desktop client connects over WebRTC where the browser cannot | The desktop client also uses VPN interfaces such as Tailscale; a browser uses only the default network |
+| Web client on the same LAN as a Windows device always shows Relay | The router or firewall does not hairpin. See [Same LAN behind a NAT](#same-lan-behind-a-nat) |
+
+## Same LAN behind a NAT
+
+*Since 1.24.2.* When the browser and a Windows device sit on the same LAN
+behind a NAT that does not hairpin (send traffic for its own public address
+back inside), WebRTC used to lose to the relay. The device sent checks to the
+site's public address, the NAT answered with an error, and RustDesk 1.5 on
+Windows then stopped listening for WebRTC.
+
+The web client now keeps its public address from a device that reports the
+same public address. The device still finds the browser on the LAN from the
+browser's own checks.
+
+If the site's NAT uses a pool of public addresses, the browser and the device
+can come out on different ones. List the site's public networks so the web
+client treats them as one site:
+
+```
+CORTENDESK_WEBRTC_HAIRPIN_CIDRS=203.0.113.0/28,2001:db8:10::/48
+```
+
+Browsers outside those networks are not affected. Add `?rtchairpin=off` to the
+web client's URL to turn it off for one session, or `?rtchairpin=<cidr,...>` to
+try other networks.
+
+Contributed by [alee-ibrahim](https://github.com/alee-ibrahim) (#224).
 
 ## Related
 
